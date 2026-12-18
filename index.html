@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu portfólio</title>
+<meta name="description" content="Portfólio de Celdney Varela: criador da Wotrick, developer de apps, jogos e web. Projetos, tecnologias e contacto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1216;--panel:#161b21;--panel2:#1c232b;--line:#2a333d;--ink:#e6edf3;--soft:#9aa7b4;--dim:#5c6773;--kw:#c792ea;--fn:#82aaff;--str:#c3e88d;--num:#f78c6c;--green:#3ddc84;--yel:#ffcb6b;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0,transparent 0,var(--bg) 70%);pointer-events:none;z-index:-1}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--mono);font-weight:800;line-height:1.1;margin:0;letter-spacing:-.02em}
+.k{color:var(--kw)}.f{color:var(--fn)}.s{color:var(--str)}.n{color:var(--num)}.c{color:var(--dim)}.g{color:var(--green)}.y{color:var(--yel)}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:10px}
+h2::before{content:"// ";color:var(--dim)}
+.lead{color:var(--soft);font-size:17px;max-width:42em;margin:0 0 30px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:stretch;justify-content:space-between;gap:0 16px;padding-inline:max(5vw,16px);flex-wrap:wrap}
+nav b{font:800 17px var(--mono);display:flex;align-items:center;padding:10px 0}
+nav b::before{content:">_";color:var(--green);margin-right:10px}
+nav div{display:flex;flex-wrap:wrap}
+nav div a{font:14px var(--mono);text-decoration:none;color:var(--soft);padding:0 14px;min-height:48px;display:inline-flex;align-items:center;border-left:1px solid var(--line)}
+nav div a:hover{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -2px var(--green)}
+
+.win{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px -30px #000}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--soft)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840;margin-right:8px}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(40px,7vw,96px)}
+.hero .role{font:600 14px var(--mono);color:var(--green);margin:0 0 16px}
+.hero h1{font-size:clamp(40px,6.4vw,76px)}
+.hero h1 .g{display:block}
+.hero p.bio{font-size:18px;color:var(--soft);max-width:32em;margin:22px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:600 15px var(--mono);display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;text-decoration:none;border:1px solid var(--line);background:var(--panel)}
+.btn:hover{border-color:var(--green)}
+.btn.main{background:var(--green);border-color:var(--green);color:#06140c}
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);font:14.5px/1.75 var(--mono);padding:16px 0}
+.code .ln{color:var(--dim);text-align:right;padding:0 16px;user-select:none;border-right:1px solid var(--line)}
+.code pre{margin:0;padding:0 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.term{border-top:1px solid var(--line);background:#0b0e11;padding:14px 18px;font:14px/1.7 var(--mono)}
+.term p{margin:0}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--green);vertical-align:-3px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+
+.about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about h2{margin-bottom:24px}
+.about p{margin:0 0 16px;font-size:17px;max-width:38em;color:#c9d3dc}
+.quote{font:600 clamp(18px,2.2vw,22px)/1.55 var(--mono);margin:0;padding:22px}
+.quote .c{display:block}
+
+.feat .body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:clamp(20px,3.5vw,40px)}
+.feat .ic{width:clamp(72px,10vw,112px);aspect-ratio:1;border-radius:22%;background:#fff;padding:10px}
+.feat h3{font-size:clamp(26px,3.5vw,38px)}
+.feat p{margin:10px 0 0;color:var(--soft);font-size:17px;max-width:46em}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 28px;margin-top:22px;font:14px/1.6 var(--mono)}
+.stack div{padding:8px 0;border-top:1px dashed var(--line)}
+.stack b{color:var(--fn);font-weight:600}
+.stack span{color:var(--str)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.pill{font:12.5px var(--mono);padding:4px 10px;border-radius:6px;border:1px solid var(--line);color:var(--soft)}
+.st{font:600 12.5px var(--mono);padding:4px 10px;border-radius:6px;background:#ffcb6b1f;color:var(--yel);border:1px solid #ffcb6b55}
+.st.live{background:#3ddc841f;color:var(--green);border-color:#3ddc8455}
+.st.test{background:#82aaff1f;color:var(--fn);border-color:#82aaff55}
+.feat .btn{margin-top:22px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:20px}
+.app{display:flex;flex-direction:column}
+.app .in{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.app .top{display:flex;gap:16px;align-items:center}
+.app .ic{width:64px;height:64px;border-radius:16px;flex:none;object-fit:cover;background:#0b0f17}
+.app h3{font-size:21px}
+.app small{font:13px var(--mono);color:var(--soft)}
+.app p{margin:0;color:#c9d3dc}
+.app ul{margin:0;padding:0;list-style:none;font:13.5px/1.6 var(--mono);color:var(--soft)}
+.app li::before{content:"+ ";color:var(--green)}
+.app .meta{margin-top:auto;padding-top:6px}
+.app a.play{font:600 14px var(--mono);color:var(--green);min-height:44px;display:inline-flex;align-items:center;margin-left:auto}
+
+.idea .in{gap:10px}
+.idea .bar{color:var(--yel)}
+
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:20px}
+.area{padding:20px;font:14px/1.6 var(--mono)}
+.area h3{font-size:18px;margin-bottom:10px;color:var(--fn)}
+.area ul{margin:0;padding:0;list-style:none;color:#c9d3dc}
+.area li{padding:6px 0;border-top:1px dashed var(--line)}
+.area li::before{content:"- ";color:var(--dim)}
+
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,4vw,48px);align-items:start}
+.edu{padding:22px}
+.edu h3{font-size:20px;margin-bottom:8px}
+.edu p{color:var(--soft);margin:0 0 10px}
+.edu .y{font:600 14px var(--mono)}
+.chips{padding:22px;display:grid;gap:18px}
+.chips b{display:block;font:600 14px var(--mono);margin-bottom:8px}
+.chips b::before{content:"import ";color:var(--kw)}
+.chips div div{display:flex;flex-wrap:wrap;gap:8px}
+.note{font:13.5px/1.6 var(--mono);margin:0;padding:0 22px 22px}
+.chips span{font:13.5px var(--mono);padding:5px 12px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--str)}
+
+.goal .in{padding:24px;font-size:17px;color:#c9d3dc}
+.goal p{margin:0 0 14px;max-width:46em}
+
+.contact{text-align:center}
+.contact h2{font-size:clamp(36px,6vw,68px)}
+.contact h2::before{content:none}
+.contact p{color:var(--soft);font-size:18px;max-width:34em;margin:14px auto 28px}
+.contact .btns{justify-content:center}
+.contact p.mail{font:600 16px var(--mono);margin:22px auto 0;user-select:all}
+footer{padding:24px max(5vw,16px);font:13px var(--mono);color:var(--dim);border-top:1px solid var(--line);background:var(--panel);text-align:center}
+
+@media(max-width:860px){.hero,.about,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.feat .body{grid-template-columns:minmax(0,1fr)}nav div a{padding:0 10px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>celdney.dev</b><div><a href="#sobre">sobre.md</a><a href="#projetos">projetos.ts</a><a href="#formacao">stack.json</a><a href="#contacto">contacto.sh</a></div></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="role">$ whoami</p>
+    <h1>Olá, sou <span class="g">Celdney Varela.</span></h1>
+    <p class="bio">Criador da Wotrick e estudante de Tecnologias e Programação de Sistemas de Informação. Desenvolvo apps, jogos e experiências web, da interface ao servidor, e já tenho apps publicadas na Google Play. Uso ferramentas de inteligência artificial de forma profissional para construir mais rápido e com mais qualidade.</p>
+    <div class="btns"><a class="btn main" href="#projetos">ver_projetos()</a><a class="btn" href="https://github.com/brilliantpath">github ↗</a></div>
+  </div>
+  <div class="win" aria-label="Janela de editor de código com uma apresentação em TypeScript e um terminal">
+    <div class="bar"><i></i><i></i><i></i>celdney.ts</div>
+    <div class="code"><div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12</div><pre><span class="k">const</span> <span class="f">celdney</span> = {
+  role: [<span class="s">"Software"</span>, <span class="s">"Game Dev"</span>, <span class="s">"UI/UX"</span>],
+  founder: <span class="s">"Wotrick"</span>,
+  appsOnPlay: <span class="n">3</span>,
+  stack: [<span class="s">"TypeScript"</span>, <span class="s">"React Native"</span>,
+          <span class="s">"Node.js"</span>, <span class="s">"Supabase"</span>],
+  engines: [<span class="s">"Unreal 5"</span>, <span class="s">"Roblox Studio"</span>],
+  aiTools: [<span class="s">"Claude"</span>, <span class="s">"ChatGPT"</span>, <span class="s">"Copilot"</span>,
+            <span class="s">"Antigravity"</span>, <span class="s">"AccuRIG"</span>],
+  learning: <span class="k">true</span>,
+};
+<span class="k">export default</span> celdney;</pre></div>
+    <div class="term"><p><span class="g">➜</span> <span class="f">~/wotrick</span> npm run build</p><p class="c">✓ app · web · api compilados</p><p><span class="g">➜</span> <span class="f">~/wotrick</span> <span class="cur"></span></p></div>
+  </div>
+</div></header>
+
+<section class="band" id="sobre"><div class="wrap about">
+  <div>
+    <h2>Sobre mim</h2>
+    <p>Sou estudante de Tecnologias e Programação de Sistemas de Informação, apaixonado por tecnologia, desenvolvimento de software, videojogos e design digital.</p>
+    <p>Com a Wotrick, transformei esse interesse em produtos reais: uma plataforma para pedir e acompanhar projetos digitais, apps e jogos para Android e protótipos de mundos virtuais. Trabalho em todas as camadas, do design da interface à base de dados, aos pagamentos e à publicação nas lojas.</p>
+    <p>Tenho mais experiência com HTML5, CSS, C e MySQL, e alguma experiência com PHP. Não domino todas as linguagens que aparecem nos meus projetos, mas entendo o básico de cada uma e consigo trabalhar com elas.</p>
+    <p>Integro ferramentas de inteligência artificial no meu trabalho de forma profissional: uso-as para planear, escrever e rever código, depurar problemas, gerar modelos 3D e fazer o rigging de personagens, produzir vídeos e acelerar a entrega dos projetos, mantendo sempre a decisão técnica e a revisão final do meu lado.</p>
+    <p>Gosto de transformar ideias em projetos concretos, combinando programação, criatividade, pensamento lógico e design. Estou constantemente a aprender e a experimentar novas tecnologias.</p>
+  </div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i>README.md</div>
+    <p class="quote"><span class="c">/**</span>A tecnologia não serve apenas para resolver problemas, mas também para criar experiências, explorar possibilidades e dar vida a novas ideias.<span class="c"> */</span></p>
+  </div>
+</div></section>
+
+<section class="band" id="projetos"><div class="wrap">
+  <h2>Projetos</h2>
+  <p class="lead">O projeto principal é a Wotrick. À volta dela nasceram apps e jogos que estão publicados ou em testes na Google Play.</p>
+
+  <article class="win feat">
+    <div class="bar"><i></i><i></i><i></i>wotrick/ · main</div>
+    <div class="body">
+      <img class="ic" src="img/wotrick.webp" alt="Ícone da Wotrick" width="112" height="112">
+      <div>
+        <h3>Wotrick: App and Web</h3>
+        <p>Plataforma onde os clientes pedem websites e apps, recebem orçamentos, acompanham o projeto, falam com a equipa, pagam por etapas e recebem as entregas. Existe como app Android e como site, com a mesma conta e os mesmos dados.</p>
+        <div class="stack">
+          <div><b>mobile</b>: <span>"React Native + Expo Router"</span></div>
+          <div><b>web</b>: <span>"React + Vite · Vercel"</span></div>
+          <div><b>api</b>: <span>"Node.js + Express + Drizzle · Render"</span></div>
+          <div><b>dados</b>: <span>"Supabase · PostgreSQL, Auth, Edge Functions"</span></div>
+          <div><b>pagamentos</b>: <span>"Stripe · checkout, webhooks, etapas, créditos"</span></div>
+          <div><b>extra</b>: <span>"Admin, loja de packs, GitHub, e-mails, CI"</span></div>
+          <div><b>workflow</b>: <span>"desenvolvido com apoio de ferramentas de IA"</span></div>
+        </div>
+        <div class="meta"><span class="st test">status: teste fechado</span><span class="pill">TypeScript</span><span class="pill">pt · en</span></div>
+        <a class="btn" href="https://www.wotrick.agency/">wotrick.agency ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="grid" id="apps"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Ideias em desenvolvimento</h2>
+  <p class="lead">Conceitos de jogos e apps que estou a desenhar e a prototipar.</p>
+  <div class="grid" id="ideas"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Áreas de interesse</h2>
+  <div class="areas" id="areas"></div>
+</div></section>
+
+<section class="band" id="formacao"><div class="wrap">
+  <h2>Formação e stack</h2>
+  <div class="two" style="margin-top:20px">
+    <div class="win"><div class="bar"><i></i><i></i><i></i>formacao.md</div>
+      <div class="edu">
+        <h3>CTeSP em Tecnologias e Programação de Sistemas de Informação</h3>
+        <p class="y">ESTGOH · Instituto Politécnico de Coimbra</p>
+        <p>Escola Superior de Tecnologia e Gestão de Oliveira do Hospital. Formação focada em programação, bases de dados, engenharia de software, desenvolvimento web e sistemas de informação.</p>
+      </div>
+    </div>
+    <div class="win" id="tecnologias"><div class="bar"><i></i><i></i><i></i>stack.json</div>
+      <div class="chips" id="chips"></div>
+      <p class="note"><span class="c">// Não domino todas as linguagens usadas nos meus projetos. Nas de nível básico, entendo o essencial e consigo ler, adaptar e trabalhar com o código.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap goal">
+  <h2>Objetivo profissional</h2>
+  <div class="win" style="margin-top:20px"><div class="bar"><i></i><i></i><i></i>roadmap.md</div>
+    <div class="in">
+      <p>Desenvolver uma carreira na área do desenvolvimento de software e videojogos, aprofundando conhecimentos em programação, engenharia de software, tecnologias 3D, design de interfaces e desenvolvimento assistido por inteligência artificial.</p>
+      <p>Pretendo continuar a criar produtos digitais próprios com a Wotrick, explorar ideias inovadoras e desenvolver experiências interativas que combinem tecnologia, funcionalidade e qualidade visual.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap">
+  <h2><span class="g">$</span> ./vamos_falar.sh</h2>
+  <p>Estou aberto a oportunidades, colaborações e novos projetos em software, videojogos e design.</p>
+  <div class="btns"><a class="btn main" href="mailto:celdney12@gmail.com">enviar_email()</a><a class="btn" href="https://github.com/brilliantpath">github.com/brilliantpath ↗</a><a class="btn" href="https://www.wotrick.agency/">wotrick.agency ↗</a></div>
+  <p class="mail"><span class="c">email:</span> <span class="s">"celdney12@gmail.com"</span></p>
+</div></section>
+
+<footer>© 2026 Celdney Varela · Wotrick · feito com código</footer>
+
+<script>
+{
+  const apps = [
+    {n:"The Lost Link", id:"lost-link", i:"img/lost-link.webp", c:"Jogo de puzzles", s:["na Google Play","live"], d:"Jogo de palavras e lógica: cada nível dá três pistas e tens de descobrir a palavra que as liga.", f:["Cerca de 500 níveis em cinco mundos","Dificuldade crescente e regras especiais","Pistas, conquistas e desafio diário"], p:"https://play.google.com/store/apps/details?id=com.eloperdido.wotrick"},
+    {n:"MindTest: 100 Questions", id:"mindtest", i:"img/mindtest.webp", c:"Jogo de perguntas", s:["na Google Play","live"], d:"Desafio de 100 perguntas com modos fácil e difícil para treinar o raciocínio e acompanhar o progresso.", f:["Estatísticas e gráficos de progresso","Moedas, conquistas e desafios diários","Interface em português e inglês"], p:"https://play.google.com/store/apps/details?id=com.mindtest.wotrick"},
+    {n:"MV Player", id:"mv-player", i:"img/mv-player.webp", c:"Multimédia", s:["em produção","live"], d:"Leitor de música e vídeo para os ficheiros do dispositivo, com biblioteca organizada por pastas e playlists pessoais.", f:["Pesquisa de música e vídeos","Playlists pessoais e automáticas","Áudio em segundo plano e exportação M3U"]},
+    {n:"CodeQuest", id:"codequest", i:"img/codequest.webp", c:"Educação", s:["teste fechado","test"], d:"App para aprender programação com lições interativas, exercícios e um espaço para escrever e experimentar código.", f:["Lições de HTML, CSS, JS, Python, SQL, React e Node.js","Playground com pré-visualização","XP, conquistas, sequências de estudo e ranking"]},
+    {n:"Echo of Light", id:"echo-of-light", i:"img/echo-of-light.webp", c:"Jogo de plataformas 2.5D", s:["em testes","test"], d:"Plataformas e furtividade guiados por ecolocalização: emites pulsos de sonar para iluminar o abismo enquanto evitas predadores atraídos pelo som.", f:["15 níveis em 3 capítulos e Modo Infinito procedural","Pulsos de sonar, Pontes de Luz e distração com pedras","Mantos desbloqueáveis e ranking local"]},
+    {n:"Dney: Your Path", id:"dney", i:"img/dney.webp", c:"Jogo multijogador de mundo aberto", s:["em desenho",""], d:"Mundo aberto low poly com abordagem Roleplay, que junta simulação de vida, profissões, economia, crime e justiça num mundo online partilhado.", f:["Avatar personalizável e três cidades","Moeda Zeni, lojas, propriedades e veículos","Amigos, crews, reputação e sistema de justiça"]}
+  ];
+  const ideas = [
+    ["Slime Army: Steal & Rebirth","slime-army.lua","Jogo Roblox","Combina Simulator e Gacha com coleção de tropas, combate, bosses, progressão por zonas e mecânicas de Rebirth."],
+    ["Get It To U","get-it-to-u.app","Aplicação","Experiências de utilização distintas para clientes e comerciantes, incluindo interfaces de autenticação e registo."],
+    ["Sing Along","sing-along.app","Aplicação musical","Centrada na experiência do utilizador, com apresentação de letras e uma interface dedicada à interação com música."]
+  ];
+  const areas = [
+    ["Game Development",["Desenvolvimento de videojogos","Unreal Engine e Roblox Studio","Mundos abertos e ambientes Low Poly","Sistemas de gameplay e interação","Modelação e ambientes 3D"]],
+    ["Software Development",["Programação e lógica computacional","Desenvolvimento de aplicações","Bases de dados e gestão de informação","Conceção de soluções e sistemas digitais"]],
+    ["UI/UX Design",["Design de interfaces modernas","Experiência e interação do utilizador","Prototipagem e organização visual","Interfaces para aplicações e videojogos"]],
+    ["Digital Design & Creativity",["Identidade visual e branding","Personagens e conceitos visuais","Thumbnails, ícones e elementos gráficos","Ferramentas de inteligência artificial"]]
+  ];
+  const tools = [
+    ["mais_experiencia",["HTML5","CSS","C","MySQL"]],
+    ["alguma_experiencia",["PHP"]],
+    ["nivel_basico",["Python","Java","JavaScript","TypeScript","C#"]],
+    ["apps_e_web",["React Native","Expo","React","Vite"]],
+    ["backend_e_dados",["Node.js","Express","PostgreSQL","MySQL","Supabase","Drizzle ORM","Stripe"]],
+    ["jogos_e_3d",["Unity 6","Unreal Engine 5","Roblox Studio","Blender"]],
+    ["ia_codigo",["Claude","ChatGPT","GitHub Copilot","Google Antigravity"]],
+    ["ia_3d_e_video",["Mesh Generator","AccuRIG (Reallusion)","HeyGen"]],
+    ["ferramentas",["Git","GitHub Actions","Vercel","Render","Google Play Console","VS Code"]]
+  ];
+  const $ = id => document.getElementById(id);
+  const bar = t => `<div class="bar"><i></i><i></i><i></i>${t}</div>`;
+  $('apps').innerHTML = apps.map(a=>`
+    <article class="win app">${bar(a.id + '/')}
+      <div class="in">
+        <div class="top"><img class="ic" src="${a.i}" alt="Ícone de ${a.n}" width="64" height="64"><div><h3>${a.n}</h3><small>${a.c}</small></div></div>
+        <p>${a.d}</p>
+        <ul>${a.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <div class="meta"><span class="st ${a.s[1]}">status: ${a.s[0]}</span>${a.p?`<a class="play" href="${a.p}">Google Play ↗</a>`:''}</div>
+      </div>
+    </article>`).join('');
+  $('ideas').innerHTML = ideas.map(([n,file,c,d])=>`<article class="win app idea">${bar(file)}<div class="in"><small>${c} · conceito</small><h3>${n}</h3><p>${d}</p></div></article>`).join('');
+  $('areas').innerHTML = areas.map(([h,l])=>`<div class="win area"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  $('chips').innerHTML = tools.map(([h,l])=>`<div><b>${h}</b><div>${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
